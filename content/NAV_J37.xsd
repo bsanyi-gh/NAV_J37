@@ -2,10 +2,10 @@
 <schema xmlns="http://www.w3.org/2001/XMLSchema"
         xmlns:baseForm="https://soap.api.nav.gov.hu/definitions/model/2.0/baseForm/1.0"
         xmlns:meta="https://api.nav.gov.hu/definitions/form_xsd_metaschema/1.0"
-        xmlns:tns="https://soap.api.nav.gov.hu/definitions/model/2.0/NAV_J37/2.26.0"
+        xmlns:tns="https://soap.api.nav.gov.hu/definitions/model/2.0/NAV_J37/2.28.0"
         xmlns:xs="http://www.w3.org/2001/XMLSchema"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        targetNamespace="https://soap.api.nav.gov.hu/definitions/model/2.0/NAV_J37/2.26.0">
+        targetNamespace="https://soap.api.nav.gov.hu/definitions/model/2.0/NAV_J37/2.28.0">
    <import namespace="https://api.nav.gov.hu/definitions/form_xsd_metaschema/1.0"
            schemaLocation="form_xsd_metaschema.xsd"/>
    <import namespace="https://soap.api.nav.gov.hu/definitions/model/2.0/baseForm/1.0"
@@ -5932,7 +5932,6 @@
          <enumeration value="8195"/>
          <enumeration value="8196"/>
          <enumeration value="8200"/>
-         <enumeration value="8200"/>
          <enumeration value="8201"/>
          <enumeration value="8202"/>
          <enumeration value="8204"/>
@@ -10583,7 +10582,6 @@
          <enumeration value="Királyszentistván"/>
          <enumeration value="Litér"/>
          <enumeration value="Veszprém"/>
-         <enumeration value="Nagyvázsony"/>
          <enumeration value="Veszprém"/>
          <enumeration value="Veszprém"/>
          <enumeration value="Veszprém"/>
@@ -18866,23 +18864,6 @@
          <documentation>Vezető tisztségviselő adatai</documentation>
       </annotation>
       <sequence>
-         <element name="Chain_header" minOccurs="0">
-            <annotation>
-               <documentation>Lánc nem ismétlődő elemei (felületen előtte vagy utána jelennek meg)</documentation>
-            </annotation>
-            <complexType>
-               <sequence>
-                  <element name="FieldGroup_120140"
-                           type="tns:FieldGroup_NAV_J37_120140_Type"
-                           minOccurs="0"
-                           meta:metaType="FieldGroupMetaType">
-                     <annotation>
-                        <documentation>Egyedi lánc eleme elől</documentation>
-                     </annotation>
-                  </element>
-               </sequence>
-            </complexType>
-         </element>
          <element name="Chain_elem" minOccurs="0" maxOccurs="2475">
             <annotation>
                <documentation>Lánc ismétlődő elemei</documentation>
@@ -18955,23 +18936,6 @@
          <documentation>Telephely és tevékenység adatok</documentation>
       </annotation>
       <sequence>
-         <element name="Chain_header" minOccurs="0">
-            <annotation>
-               <documentation>Lánc nem ismétlődő elemei (felületen előtte vagy utána jelennek meg)</documentation>
-            </annotation>
-            <complexType>
-               <sequence>
-                  <element name="FieldGroup_120167"
-                           type="tns:FieldGroup_NAV_J37_120167_Type"
-                           minOccurs="0"
-                           meta:metaType="FieldGroupMetaType">
-                     <annotation>
-                        <documentation>Egyedi lánc eleme elől</documentation>
-                     </annotation>
-                  </element>
-               </sequence>
-            </complexType>
-         </element>
          <element name="Chain_elem" minOccurs="0" maxOccurs="2997">
             <annotation>
                <documentation>Lánc ismétlődő elemei</documentation>
@@ -20205,20 +20169,6 @@
          <documentation>Egyedi lánc eleme elől</documentation>
       </annotation>
       <all>
-         <element name="Field_0DXXXXB004A"
-                  minOccurs="0"
-                  meta:metaType="FieldMetaType">
-            <annotation>
-               <documentation>Számított mező, tartalma kalkulációval (vagy XPath futtatással) kerül meghatározásra. ¦ (Lap_03)</documentation>
-            </annotation>
-            <simpleType>
-               <restriction base="string">
-                  <minLength value="1"/>
-                  <maxLength value="3"/>
-                  <pattern value="[0-9]+"/>
-               </restriction>
-            </simpleType>
-         </element>
          <element name="Field_0DXXXXB003A"
                   minOccurs="1"
                   meta:metaType="FieldMetaType">
@@ -20257,14 +20207,14 @@
                   type="tns:Enum_NAV_J37_0EXXXXC0001BA"
                   meta:metaType="FieldMetaType">
             <annotation>
-               <documentation>(V_NAT_ENG_SZADAT.SZEMTIP_KOD01)</documentation>
+               <documentation>Típus (V_NAT_ENG_SZADAT.SZEMTIP_KOD01)</documentation>
             </annotation>
          </element>
          <element name="Field_0EXXXXC0001CA"
                   minOccurs="0"
                   meta:metaType="FieldMetaType">
             <annotation>
-               <documentation>Számított mező, tartalma kalkulációval (vagy XPath futtatással) kerül meghatározásra. ¦ Típus (NAT_JOV_ENG_SZADAT.SZTIP_NEV01)</documentation>
+               <documentation>Számított mező, tartalma kalkulációval (vagy XPath futtatással) kerül meghatározásra. ¦ (NAT_JOV_ENG_SZADAT.SZTIP_NEV01)</documentation>
             </annotation>
             <simpleType>
                <restriction base="string">
@@ -20340,46 +20290,11 @@
          </element>
       </all>
    </complexType>
-   <complexType name="FieldGroup_NAV_J37_120140_Type">
-      <annotation>
-         <documentation>Egyedi lánc eleme elől</documentation>
-      </annotation>
-      <all>
-         <element name="Field_0EXXXXB003A"
-                  minOccurs="0"
-                  meta:metaType="FieldMetaType">
-            <annotation>
-               <documentation>Számított mező, tartalma kalkulációval (vagy XPath futtatással) kerül meghatározásra. ¦ (NAT_JOV_ENG_SZADAT.LAPSZAM)</documentation>
-            </annotation>
-            <simpleType>
-               <restriction base="string">
-                  <minLength value="1"/>
-                  <maxLength value="2"/>
-                  <pattern value="[0-9]+"/>
-               </restriction>
-            </simpleType>
-         </element>
-      </all>
-   </complexType>
    <complexType name="FieldGroup_NAV_J37_120033_Type">
       <annotation>
          <documentation>Adóügyi képviseletre vonatkozó adatok</documentation>
       </annotation>
       <all>
-         <element name="Field_0FXXXXB003A"
-                  minOccurs="0"
-                  meta:metaType="FieldMetaType">
-            <annotation>
-               <documentation>Számított mező, tartalma kalkulációval (vagy XPath futtatással) kerül meghatározásra. ¦ (NAT_JOV_ENG_TCSK.LAPSZAM05)</documentation>
-            </annotation>
-            <simpleType>
-               <restriction base="string">
-                  <minLength value="1"/>
-                  <maxLength value="2"/>
-                  <pattern value="[0-9]+"/>
-               </restriction>
-            </simpleType>
-         </element>
          <element name="Field_0FXXXXB004A"
                   minOccurs="1"
                   meta:metaType="FieldMetaType">
@@ -20575,20 +20490,6 @@
          <documentation>Jövedéki termék előállítására alkalmas berendezés</documentation>
       </annotation>
       <all>
-         <element name="Field_0GXXXXB003A"
-                  minOccurs="0"
-                  meta:metaType="FieldMetaType">
-            <annotation>
-               <documentation>Számított mező, tartalma kalkulációval (vagy XPath futtatással) kerül meghatározásra. ¦ (NAT_ENG_BEREND.LAPSZAM)</documentation>
-            </annotation>
-            <simpleType>
-               <restriction base="string">
-                  <minLength value="1"/>
-                  <maxLength value="3"/>
-                  <pattern value="[0-9]+"/>
-               </restriction>
-            </simpleType>
-         </element>
          <element name="Field_0GXXXXC001A"
                   minOccurs="0"
                   type="tns:Enum_NAV_J37_0GXXXXC001A"
@@ -20921,27 +20822,6 @@
                   <minLength value="1"/>
                   <maxLength value="3"/>
                   <pattern value="[\P{C}]*[^\s][\P{C}]*"/>
-               </restriction>
-            </simpleType>
-         </element>
-      </all>
-   </complexType>
-   <complexType name="FieldGroup_NAV_J37_120167_Type">
-      <annotation>
-         <documentation>Egyedi lánc eleme elől</documentation>
-      </annotation>
-      <all>
-         <element name="Field_0IXXXXB003A"
-                  minOccurs="0"
-                  meta:metaType="FieldMetaType">
-            <annotation>
-               <documentation>Számított mező, tartalma kalkulációval (vagy XPath futtatással) kerül meghatározásra. ¦ (Lap_09)</documentation>
-            </annotation>
-            <simpleType>
-               <restriction base="string">
-                  <minLength value="1"/>
-                  <maxLength value="3"/>
-                  <pattern value="[0-9]+"/>
                </restriction>
             </simpleType>
          </element>
